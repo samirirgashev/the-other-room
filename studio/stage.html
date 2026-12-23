@@ -1,0 +1,7 @@
+<!DOCTYPE html><meta charset=utf8><link rel=stylesheet href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Courier+Prime:wght@400;700&family=Comic+Neue:wght@700&family=Gochi+Hand&family=Bangers&family=Libre+Caslon+Text&display=block">
+<script type=importmap>{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+<script type=module>
+import './engine.js';
+for(const f of ['League Gothic','Courier Prime','Comic Neue','Gochi Hand','Bangers','Libre Caslon Text'])await document.fonts.load('40px "'+f+'"');
+for(const m of ['s0','s1','s2','s3','s4','s5','s6','s7']){try{await import('./'+m+'.js')}catch(e){if(!/Failed to fetch/.test(e.message))console.log(m,e.stack)}}
+window.READY=true</script>

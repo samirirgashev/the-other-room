@@ -1,0 +1,5 @@
+import {chrome} from './cdp.mjs';import {spawn} from 'child_process';
+const s=spawn('python3',['-m','http.server','9911','--bind','127.0.0.1','-d',process.argv[2]],{stdio:'ignore'});await new Promise(r=>setTimeout(r,700));
+const c=await chrome(9912);await c.send('Page.navigate',{url:'http://127.0.0.1:9911/index.html'});await new Promise(r=>setTimeout(r,2500));
+const click=async()=>{const [x,y]=await c.eval(`(()=>{const r=document.getElementById('score').getBoundingClientRect();return [r.x+r.width/2,r.y+r.height/2]})()`);for(const type of['mousePressed','mouseReleased'])await c.send('Input.dispatchMouseEvent',{type,x,y,button:'left',clickCount:1});await new Promise(r=>setTimeout(r,1500));return c.eval(`document.getElementById('score').textContent`)};
+console.log(await click());console.log(await c.eval(`(async()=>{scrollTo(0,20000);await new Promise(r=>setTimeout(r,1500));return document.querySelector('.bar .now')?.textContent+' '+document.querySelector('.film').style.transform})()`));console.log(await click());c.close();s.kill();process.exit(0)
